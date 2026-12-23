@@ -1,0 +1,296 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #050518;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    height: 90px;
+    padding: 0 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #292044;
+}
+
+.logo {
+    font-size: 25px;
+}
+
+span {
+    color: #981cff;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #a020ff;
+}
+
+.hire, .btn {
+    background: linear-gradient(90deg, #8015ff, #b000ff);
+    color: white;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 30px;
+}
+
+.hero {
+    min-height: 590px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 5%;
+    background:
+        radial-gradient(circle at 90% 50%,
+        #36008b, transparent 35%);
+}
+
+.content {
+    max-width: 650px;
+}
+
+.available {
+    border: 1px solid #8c76b9;
+    padding: 12px 20px;
+    border-radius: 30px;
+    display: inline-block;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.content h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 20px;
+    color: #c3c1d5;
+    line-height: 1.7;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    gap: 20px;
+}
+
+.btn {
+    display: inline-block;
+    transition: 0.3s;
+}
+
+.btn:hover, .hire:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 20px #981cff;
+}
+
+.outline {
+    background: transparent;
+    border: 2px solid #a45cff;
+}
+
+.graphic {
+    width: 450px;
+    height: 350px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.circle {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #210077, #a000ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 90px;
+    font-weight: bold;
+    box-shadow: 0 0 80px #6600ff;
+}
+
+.about {
+    padding: 80px 5%;
+    display: flex;
+    align-items: center;
+    gap: 70px;
+}
+
+.about-box {
+    width: 350px;
+    height: 230px;
+    border: 2px solid #a000ff;
+    border-radius: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    color: #a000ff;
+}
+
+.about h2, .skills h2,
+.projects h2, .contact h2 {
+    font-size: 40px;
+    margin: 15px 0;
+}
+
+.about p, .skills p,
+.projects p, .contact p {
+    color: #c3c1d5;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+.tag {
+    background: #6500bd;
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 20px;
+}
+
+.skills, .projects, .contact {
+    padding: 70px 5%;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #292044;
+    color: #aaa;
+}
+
+@media (max-width: 768px) {
+    header {
+        height: auto;
+        padding: 20px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 45px;
+    }
+
+    .content h2 {
+        font-size: 25px;
+    }
+
+    .buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .graphic {
+        width: 100%;
+    }
+
+    .circle {
+        width: 220px;
+        height: 220px;
+    }
+
+    .about {
+        flex-direction: column;
+    }
+}
+.content {
+    animation: slideLeft 1.2s ease;
+}
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-80px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.circle {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-20px);
+    }
+}
+.content h1 span {
+    animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 5px #981cff;
+    }
+    to {
+        text-shadow: 0 0 25px #981cff,
+                     0 0 45px #981cff;
+    }
+}
+.btn {
+    transition: all 0.4s ease;
+}
+
+.btn:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #981cff;
+}
+.about,
+.skills,
+.projects,
+.education,
+.contact {
+    animation: fadeUp 1.2s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
