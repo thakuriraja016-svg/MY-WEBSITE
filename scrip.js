@@ -1,7 +1,11 @@
 
-"use strict";
+// ===================================
+// THAKURI RAJA PORTFOLIO JAVASCRIPT
+// ===================================
 
-// 1. Typing Animation
+
+// 1. TYPING ANIMATION
+
 const words = [
     "Web Developer",
     "Web Designer",
@@ -44,40 +48,26 @@ function typeEffect() {
 typeEffect();
 
 
-// 2. Mobile Navigation Menu
+// 2. MOBILE MENU
+
 const menuBtn = document.getElementById("menuBtn");
 const navbar = document.getElementById("navbar");
 
 if (menuBtn && navbar) {
-    menuBtn.addEventListener("click", function () {
+    menuBtn.addEventListener("click", function() {
         navbar.classList.toggle("active");
     });
 
-    document.querySelectorAll("#navbar a").forEach(function (link) {
-        link.addEventListener("click", function () {
+    document.querySelectorAll("#navbar a").forEach(function(link) {
+        link.addEventListener("click", function() {
             navbar.classList.remove("active");
         });
     });
 }
 
 
-// 3. Scroll Animation
-const observer = new IntersectionObserver(function (entries) {
-    entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
-            entry.target.classList.add("show");
-        }
-    });
-}, {
-    threshold: 0.15
-});
+// 3. AUTOMATIC FOOTER YEAR
 
-document.querySelectorAll(".reveal").forEach(function (element) {
-    observer.observe(element);
-});
-
-
-// 4. Automatic Footer Year
 const yearElement = document.getElementById("year");
 
 if (yearElement) {
@@ -85,11 +75,12 @@ if (yearElement) {
 }
 
 
-// 5. Contact Form
+// 4. CONTACT FORM
+
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-    contactForm.addEventListener("submit", function (event) {
+    contactForm.addEventListener("submit", function(event) {
         event.preventDefault();
 
         const name = document.getElementById("name").value.trim();
@@ -111,7 +102,7 @@ if (contactForm) {
             "\nMessage: " + message
         );
 
-        // Replace with your own email address
+        // Replace with your real email address
         window.location.href =
             "mailto:your-email@example.com?subject=" +
             subject + "&body=" + body;
@@ -119,6 +110,79 @@ if (contactForm) {
 }
 
 
-// 6. Console Welcome Message
+// 5. ANIMATED STATISTICS COUNTER
+
+const counters = document.querySelectorAll(".counter");
+
+const counterObserver = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+            const counter = entry.target;
+            const target = Number(counter.dataset.target);
+            let current = 0;
+
+            const step = Math.max(1, Math.ceil(target / 50));
+
+            const timer = setInterval(function() {
+                current += step;
+
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+
+                counter.textContent = current;
+            }, 30);
+
+            counterObserver.unobserve(counter);
+        }
+    });
+}, {
+    threshold: 0.5
+});
+
+counters.forEach(function(counter) {
+    counterObserver.observe(counter);
+});
+
+
+// 6. BACK TO TOP BUTTON
+
+const backToTop = document.getElementById("backToTop");
+
+if (backToTop) {
+    window.addEventListener("scroll", function() {
+        backToTop.classList.toggle(
+            "show",
+            window.scrollY > 300
+        );
+    });
+
+    backToTop.addEventListener("click", function() {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+}
+
+
+// 7. CUSTOM CURSOR GLOW
+
+const cursorGlow = document.getElementById("cursorGlow");
+
+if (
+    cursorGlow &&
+    window.matchMedia("(hover: hover) and (pointer: fine)").matches
+) {
+    document.addEventListener("mousemove", function(event) {
+        cursorGlow.style.left = event.clientX + "px";
+        cursorGlow.style.top = event.clientY + "px";
+    });
+}
+
+
+// 8. CONSOLE MESSAGE
+
 console.log("Welcome to Thakuri Raja Portfolio!");
-console.log("Website JavaScript loaded successfully!");
+console.log("All portfolio features loaded successfully!");
