@@ -349,6 +349,18 @@ footer {
         padding: 25px;
         flex-direction: column;
         text-align: center;
+        /* Fix hidden sections */
+.reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+}
         border-bottom: 1px solid #44345f;
     }
 
