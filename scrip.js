@@ -1,7 +1,7 @@
 
-// ===================================
-// THAKURI RAJA PORTFOLIO JAVASCRIPT
-// ===================================
+// ====================================
+// SANDESH SHAHI PORTFOLIO JAVASCRIPT
+// ====================================
 
 
 // 1. TYPING ANIMATION
@@ -66,7 +66,7 @@ if (menuBtn && navbar) {
 }
 
 
-// 3. AUTOMATIC FOOTER YEAR
+// 3. FOOTER YEAR
 
 const yearElement = document.getElementById("year");
 
@@ -110,40 +110,44 @@ if (contactForm) {
 }
 
 
-// 5. ANIMATED STATISTICS COUNTER
+// 5. ANIMATED STATISTICS
 
 const counters = document.querySelectorAll(".counter");
 
-const counterObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(function(entry) {
-        if (entry.isIntersecting) {
-            const counter = entry.target;
-            const target = Number(counter.dataset.target);
-            let current = 0;
+if ("IntersectionObserver" in window) {
+    const counterObserver = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+            if (entry.isIntersecting) {
+                const counter = entry.target;
+                const target = Number(counter.dataset.target);
+                let current = 0;
 
-            const step = Math.max(1, Math.ceil(target / 50));
+                const step = Math.max(1, Math.ceil(target / 50));
 
-            const timer = setInterval(function() {
-                current += step;
+                const timer = setInterval(function() {
+                    current += step;
 
-                if (current >= target) {
-                    current = target;
-                    clearInterval(timer);
-                }
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
 
-                counter.textContent = current;
-            }, 30);
+                    counter.textContent = current;
+                }, 30);
 
-            counterObserver.unobserve(counter);
-        }
+                counterObserver.unobserve(counter);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    counters.forEach(function(counter) {
+        counterObserver.observe(counter);
     });
-}, {
-    threshold: 0.5
-});
-
-counters.forEach(function(counter) {
-    counterObserver.observe(counter);
-});
+} else {
+    counters.forEach(function(counter) {
+        counter.textContent = counter.dataset.target;
+    });
+}
 
 
 // 6. BACK TO TOP BUTTON
@@ -184,5 +188,5 @@ if (
 
 // 8. CONSOLE MESSAGE
 
-console.log("Welcome to Thakuri Raja Portfolio!");
+console.log("Welcome to Sandesh Shahi Portfolio!");
 console.log("All portfolio features loaded successfully!");
